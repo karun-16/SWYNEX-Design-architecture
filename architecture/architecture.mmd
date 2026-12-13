@@ -1,0 +1,27 @@
+flowchart TB
+    U[User / Browser] -->|HTTPS| EDGE[Public entry boundary<br/>TLS endpoint / reverse proxy]
+    subgraph NET[NETWORK BOUNDARY — simulated cloud VPC / virtual network]
+      EDGE -->|Allow web traffic only| APP[Application tier<br/>Demo web service]
+      subgraph PRIV[Private application subnet]
+        APP -->|Private service access| API[Application logic]
+        API -->|Least-privilege access| DB[(Private data store)]
+        API -->|Object access policy| OBJ[(Object storage)]
+      end
+      subgraph ID[IDENTITY BOUNDARY]
+        IDP[Identity provider<br/>Authentication]
+        IAM[Role-based access<br/>Admin / App / Read-only]
+      end
+      U -. Sign-in .-> IDP
+      IDP -. Identity claims .-> IAM
+      IAM -. Authorization policy .-> API
+      subgraph OBS[Operations]
+        LOG[Central logs & audit trail]
+        MON[Health / metrics monitoring]
+      end
+      APP --> LOG
+      API --> LOG
+      APP --> MON
+      API --> MON
+    end
+    ADMIN[Authorized maintainer] -->|MFA / admin role| IDP
+    LOG --> REPORT[Validation & review evidence]

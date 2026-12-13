@@ -1,0 +1,26 @@
+{
+  "records": 24,
+  "fields": [
+    "component",
+    "environment",
+    "requests",
+    "storage_gb",
+    "unit_cost"
+  ],
+  "components": [
+    "compute",
+    "network",
+    "storage"
+  ],
+  "environments": [
+    "local",
+    "preview"
+  ],
+  "requests_min": 222,
+  "requests_max": 9897,
+  "storage_gb_min": 2,
+  "storage_gb_max": 10,
+  "unit_cost_min": 20,
+  "unit_cost_max": 34,
+  "validation_error_count": 0
+}
