@@ -1,4 +1,4 @@
 TEST T02 — EMPTY INPUT
-Input: zero-row dataset with expected columns
+Test fixture: temporary header-only CSV (deleted after test)
 Observed: Input contains no data rows.
-Result: PASS — empty input is rejected; no missing values are fabricated.
+Result: PASS

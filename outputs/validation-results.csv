@@ -1,4 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,All 24 records pass schema and documented constraints.,24 records checked; 0 validation errors.,PASS,evidence/T01-normal-input.txt
-T02,Missing or empty input,Empty dataset is rejected with a clear error; no output is silently generated.,Input contains no data rows.,PASS,evidence/T02-empty-input.txt
-T03,Constraint violation,Negative requests and unsupported component are rejected.,Row 2: 'requests' must be non-negative.; Row 3: unsupported component 'database'.,PASS,evidence/T03-constraint-violation.txt
+T01,Normal input,24 rows pass all documented validation rules,24 data rows checked; 0 validation errors.,PASS,evidence/T01-normal-input.txt
+T02,Empty input,Reject header-only input with an explicit empty-data error,Input contains no data rows.,PASS,evidence/T02-empty-input.txt
+T03,Constraint violation,Reject negative requests and unsupported component values,Row 2: 'requests' must be non-negative.; Row 3: unsupported component 'database'.,PASS,evidence/T03-constraint-violation.txt

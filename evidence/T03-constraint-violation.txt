@@ -1,4 +1,6 @@
 TEST T03 — CONSTRAINT VIOLATION
-Synthetic test mutations (not written to original input): row 1 requests = -1; row 2 component = database.
+Test fixture: temporary copy of supplied data; original input was not modified.
+Mutation 1: first data record (CSV line 2), requests = -1.
+Mutation 2: second data record (CSV line 3), component = database.
 Observed: Row 2: 'requests' must be non-negative.; Row 3: unsupported component 'database'.
 Result: PASS — invalid values are rejected.

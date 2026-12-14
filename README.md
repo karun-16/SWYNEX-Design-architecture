@@ -44,7 +44,7 @@ The allowed values and numeric constraints above are **documented project valida
 
 ## 5. Assumptions and decisions
 1. The assignment is a fictional practice case, not a real client deployment.
-2. Only supplied inputs are used; the negative-value and unsupported-component records in T03 are temporary synthetic test mutations created in memory and are not added to the original dataset.
+2. Only supplied inputs are used for the normal case. T03 uses a temporary synthetic copy with a negative request value and an unsupported component; the original dataset is never modified.
 3. `component` is restricted to the three observed categories in the supplied practice dataset.
 4. `environment` is restricted to the two observed categories in the supplied practice dataset.
 5. `requests` and `storage_gb` are treated as whole-number quantities; all numeric fields must be non-negative.
@@ -53,7 +53,7 @@ The allowed values and numeric constraints above are **documented project valida
 8. No credentials, personal records, or production endpoints are used.
 
 ## 6. Validation and observed results
-See [`outputs/validation-results.csv`](outputs/validation-results.csv) and the individual text logs in `evidence/`.
+See [`outputs/validation-results.csv`](outputs/validation-results.csv), the individual text logs in `evidence/`, and [`evidence/validation-suite-run.txt`](evidence/validation-suite-run.txt) for the reproducible test-suite output.
 
 | Test | Scenario | Expected | Observed |
 |---|---|---|---|
@@ -64,23 +64,38 @@ See [`outputs/validation-results.csv`](outputs/validation-results.csv) and the i
 All three test cases pass because the observed behaviour matches the expected behaviour. `PASS` means the validator correctly handled the test, not that invalid test data was accepted.
 
 ## 7. Reproduce locally
-Requirements: Python 3.9+; no third-party packages required for the validator.
+Requirements: Python 3.9+; no third-party packages required. Run commands from the repository root.
 
-From the repository root:
+Run the complete three-scenario test suite:
+
+```bash
+python src/run_validation_tests.py
+```
+
+Expected summary:
+
+```text
+VALIDATION TEST SUITE PASSED: 3/3
+T01: PASS — 24 data rows checked; 0 validation errors.
+T02: PASS — Input contains no data rows.
+T03: PASS — negative requests and unsupported component are rejected.
+```
+
+The test runner creates temporary empty and invalid CSV fixtures, executes the same validator, writes the detailed evidence logs and updates `outputs/validation-results.csv`. Temporary fixtures are deleted automatically. The supplied original CSV is not modified.
+
+To validate only the supplied normal input:
 
 ```bash
 python src/validate_input.py inputs/practice-data.csv
 ```
 
-Expected terminal output:
+Expected output:
 
 ```text
 VALIDATION PASSED
 Input: inputs/practice-data.csv
 All required fields and documented constraints passed.
 ```
-
-The validation results and evidence files were generated using the same documented rules. To independently rerun the three test scenarios, review `evidence/` and `outputs/validation-results.csv`.
 
 ## 8. Limitations / not implemented
 - No live cloud infrastructure was provisioned; this task's project context is simulated and its working conditions prohibit accessing real accounts or production systems.
@@ -93,8 +108,8 @@ The validation results and evidence files were generated using the same document
 - `architecture/` — diagram source and rendered SVG.
 - `inputs/` — unchanged supplied source files.
 - `outputs/` — validated working CSV and completed validation template.
-- `src/` — reproducible validator.
-- `evidence/` — test logs for T01–T03.
+- `src/` — validator and reproducible three-case test runner.
+- `evidence/` — test logs and complete test-suite run for T01–T03.
 
 ---
 Prepared for SWYNEX Cloud Computing Internship — Task 1. Synthetic practice project only.

@@ -2,6 +2,5 @@ TEST T01 — NORMAL INPUT
 Input: inputs/practice-data.csv
 Rows: 24
 Columns: component, environment, requests, storage_gb, unit_cost
-Observed validation errors: 0
+Observed: 24 data rows checked; 0 validation errors.
 Result: PASS
-Output: outputs/validated-practice-data.csv
