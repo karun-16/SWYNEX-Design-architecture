@@ -9,7 +9,9 @@
 Produce a logical test architecture showing identity, storage, and network boundaries; preserve and validate the supplied practice input; and provide reproducible evidence for normal, empty-input, and constraint-violation cases.
 
 ## 2. Architecture
-Open [`architecture/architecture.svg`](architecture/architecture.svg) for the rendered diagram or [`architecture/architecture.mmd`](architecture/architecture.mmd) for editable Mermaid source.
+Open the PNG preview below, [`architecture/architecture.svg`](architecture/architecture.svg) for the vector diagram, or [`architecture/architecture.mmd`](architecture/architecture.mmd) for editable Mermaid source.
+
+![Demo Web Deployment logical architecture](architecture/architecture.png)
 
 ### Boundaries
 - **Network:** A public HTTPS entry point forwards permitted web traffic to an application service in a private application subnet. The database and object storage are not directly exposed to the public internet.
