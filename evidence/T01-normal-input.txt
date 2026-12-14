@@ -1,4 +1,4 @@
-TEST T01 — NORMAL INPUT
+TEST T01 - NORMAL INPUT
 Input: inputs/practice-data.csv
 Rows: 24
 Columns: component, environment, requests, storage_gb, unit_cost

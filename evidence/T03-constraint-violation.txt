@@ -1,6 +1,6 @@
-TEST T03 — CONSTRAINT VIOLATION
-Test fixture: temporary copy of supplied data; original input was not modified.
-Mutation 1: first data record (CSV line 2), requests = -1.
-Mutation 2: second data record (CSV line 3), component = database.
+TEST T03 - CONSTRAINT VIOLATION
+Fixture: Temporary modified copy; original input unchanged.
+Mutation 1: requests = -1 in first data record.
+Mutation 2: component = database in second data record.
 Observed: Row 2: 'requests' must be non-negative.; Row 3: unsupported component 'database'.
-Result: PASS — invalid values are rejected.
+Result: PASS

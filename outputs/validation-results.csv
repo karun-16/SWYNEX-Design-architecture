@@ -1,4 +1,4 @@
 test_id,test_case,expected,observed,pass_fail,evidence
 T01,Normal input,24 rows pass all documented validation rules,24 data rows checked; 0 validation errors.,PASS,evidence/T01-normal-input.txt
-T02,Empty input,Reject header-only input with an explicit empty-data error,Input contains no data rows.,PASS,evidence/T02-empty-input.txt
+T02,Missing or empty input,Reject empty datasets and missing required columns,Empty: Input contains no data rows.; Missing column: Missing required columns: unit_cost,PASS,evidence/T02-empty-input.txt
 T03,Constraint violation,Reject negative requests and unsupported component values,Row 2: 'requests' must be non-negative.; Row 3: unsupported component 'database'.,PASS,evidence/T03-constraint-violation.txt

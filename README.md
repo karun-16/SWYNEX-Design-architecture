@@ -52,16 +52,21 @@ The allowed values and numeric constraints above are **documented project valida
 7. The architecture is provider-neutral because the task brief does not require a named cloud provider.
 8. No credentials, personal records, or production endpoints are used.
 
-## 6. Validation and observed results
-See [`outputs/validation-results.csv`](outputs/validation-results.csv), the individual text logs in `evidence/`, and [`evidence/validation-suite-run.txt`](evidence/validation-suite-run.txt) for the reproducible test-suite output.
 
-| Test | Scenario | Expected | Observed |
-|---|---|---|---|
-| T01 | Normal input | All supplied records pass documented rules | 24 rows checked; 0 errors |
-| T02 | Empty input | Reject empty dataset without inventing data | Rejected with explicit empty-input error |
-| T03 | Constraint violation | Reject negative requests and unsupported component | Both invalid values reported |
+## 6. Processing workflow
 
-All three test cases pass because the observed behaviour matches the expected behaviour. `PASS` means the validator correctly handled the test, not that invalid test data was accepted.
+The project follows a reproducible input-to-output validation workflow.
+
+1. **Input inspection:** Read the supplied practice-data.csv and data-dictionary.csv files. Identify the five fields, record count, and documented meanings.
+2. **Assumption definition:** Document the permitted component and environment values, non-negative numeric constraints, and whole-number requirements.
+3. **Normal validation:** Execute the validator against the original supplied CSV without modifying it.
+4. **Negative testing:** Generate temporary CSV fixtures for empty input, missing required columns, and constraint violations.
+5. **Validation results:** Record expected behaviour, observed behaviour, pass/fail status, and evidence file paths in outputs/validation-results.csv.
+6. **Output preservation:** Keep the original input unchanged and maintain the validated working output separately in outputs/validated-practice-data.csv.
+7. **Reproducibility:** Run python src/run_validation_tests.py to regenerate the validation evidence and completed results.
+
+The supplied inputs/validation-template.csv is preserved unchanged as the original template. Its three test scenarios are completed in outputs/validation-results.csv using the same result fields, with detailed observations and evidence references.
+
 
 ## 7. Reproduce locally
 Requirements: Python 3.9+; no third-party packages required. Run commands from the repository root.
