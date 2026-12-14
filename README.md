@@ -82,7 +82,7 @@ Expected summary:
 ```text
 VALIDATION TEST SUITE PASSED: 3/3
 T01: PASS — 24 data rows checked; 0 validation errors.
-T02: PASS — Input contains no data rows.
+T02: PASS — Empty input and missing required columns are rejected.
 T03: PASS — negative requests and unsupported component are rejected.
 ```
 
